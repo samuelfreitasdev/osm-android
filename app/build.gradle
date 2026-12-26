@@ -56,7 +56,7 @@ dependencies {
 
     api "com.google.guava:guava:$rootProject.guavaVersion"
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlinVersion"
-    implementation 'androidx.core:core-ktx:1.2.0-alpha01'
+    implementation 'androidx.core:core-ktx:1.20.0'
 
     implementation "com.google.android.material:material:$rootProject.materialVersion"
     implementation "androidx.appcompat:appcompat:$rootProject.appcompatVersion"
@@ -89,9 +89,9 @@ dependencies {
     implementation("org.permissionsdispatcher:permissionsdispatcher:$rootProject.permissionDispatcherVersion")
     kapt "org.permissionsdispatcher:permissionsdispatcher-processor:$rootProject.permissionDispatcherVersion"
 
-    implementation 'org.osmdroid:osmdroid-android:6.1.0'
+    implementation 'org.osmdroid:osmdroid-android:6.1.20'
 //    implementation 'com.github.MKergall:osmbonuspack:6.6.0'
-    implementation 'org.apache.commons:commons-lang3:3.4'
+    implementation 'org.apache.commons:commons-lang3:3.22.0'
 
 //    implementation 'com.github.florent37:materialtextfield:1.0.7'
 
@@ -104,7 +104,7 @@ dependencies {
     // Dependencies for local unit tests
     testImplementation "junit:junit:$rootProject.ext.junitVersion"
     testImplementation 'org.mockito:mockito-inline:2.8.47'
-    testImplementation "com.nhaarman.mockitokotlin2:mockito-kotlin:2.1.0"
+    testImplementation "com.nhaarman.mockitokotlin2:mockito-kotlin:2.2.0"
 
     testImplementation "org.hamcrest:hamcrest-all:$rootProject.ext.hamcrestVersion"
 

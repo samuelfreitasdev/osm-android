@@ -11,7 +11,7 @@
             android:id="@+id/view_main_toolbar__toolbar_general"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            app:popupTheme="@style/Theme.GuidelinesCompat.Light.DarkToolbar"/>
+            app:popupTheme="@style/ThemeOverlay.MaterialComponents.Light"/>
 
     <LinearLayout
             android:layout_width="match_parent"
@@ -34,10 +34,10 @@
                     android:layout_width="match_parent"
                     android:layout_height="?attr/actionBarSize"
                     android:theme="@style/AppTheme.Toolbar"
-                    app:popupTheme="@style/Theme.GuidelinesCompat.Light.DarkToolbar"/>
+                    app:popupTheme="@style/ThemeOverlay.MaterialComponents.Light"/>
         </br.com.sf.osm_challenge.ui.widgets.BoundedFrameLayout>
 
-        <androidx.legacy.widget.Space
+        <Space
                 android:id="@+id/view_main_toolbar__space_toolbar"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"

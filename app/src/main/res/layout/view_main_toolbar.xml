@@ -12,6 +12,6 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             android:theme="@style/AppTheme.Toolbar"
-            app:popupTheme="@style/Theme.GuidelinesCompat.Light.DarkToolbar"/>
+            app:popupTheme="@style/ThemeOverlay.MaterialComponents.Light"/>
 
 </merge>

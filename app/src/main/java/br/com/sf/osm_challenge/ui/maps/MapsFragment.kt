@@ -24,10 +24,6 @@ import br.com.sf.osm_challenge.repository.Point
 import br.com.sf.osm_challenge.ui.base.DaggerFragment
 import br.com.sf.osm_challenge.ui.main.MainActivity
 import br.com.sf.osm_challenge.util.hideKeyboard
-import butterknife.BindView
-import butterknife.ButterKnife
-import butterknife.OnClick
-import butterknife.Unbinder
 import org.osmdroid.config.Configuration
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
 import org.osmdroid.util.GeoPoint
@@ -42,13 +38,10 @@ import javax.inject.Inject
 @PerFragment
 class MapsFragment : DaggerFragment(), MapsContract.View, Marker.OnMarkerClickListener {
 
-    @BindView(R.id.map)
     lateinit var mapView: MapView
 
-    @BindView(R.id.etSearch)
     lateinit var etSearch: EditText
 
-    @BindView(R.id.pbLoadingIndicator)
     lateinit var pbLoadingIndicator: ProgressBar
 
     @Inject
@@ -56,15 +49,16 @@ class MapsFragment : DaggerFragment(), MapsContract.View, Marker.OnMarkerClickLi
 
     private var poiList: List<POI> = ArrayList()
 
-    private var unbinder: Unbinder? = null
-
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         return inflater.inflate(br.com.sf.osm_challenge.R.layout.fragment_map, container, false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        unbinder = ButterKnife.bind(this, view)
+        mapView = view.findViewById(R.id.map)
+        etSearch = view.findViewById(R.id.etSearch)
+        pbLoadingIndicator = view.findViewById(R.id.pbLoadingIndicator)
+        view.findViewById<View>(R.id.imDrawerButton).setOnClickListener { toggleDrawer() }
 
         mapView.setTileSource(TileSourceFactory.MAPNIK);
 
@@ -103,11 +97,6 @@ class MapsFragment : DaggerFragment(), MapsContract.View, Marker.OnMarkerClickLi
     override fun onPause() {
         super.onPause()
         mapView.onPause()
-    }
-
-    override fun onDestroyView() {
-        super.onDestroyView()
-        unbinder?.unbind()
     }
 
     override fun onDestroy() {
@@ -156,7 +145,6 @@ class MapsFragment : DaggerFragment(), MapsContract.View, Marker.OnMarkerClickLi
         Toast.makeText(context, R.string.permission_location_never_askagain, Toast.LENGTH_SHORT).show()
     }
 
-    @OnClick(R.id.imDrawerButton)
     fun toggleDrawer() {
         (activity as MainActivity).toggleDrawer()
         (activity as MainActivity).hideKeyboard()

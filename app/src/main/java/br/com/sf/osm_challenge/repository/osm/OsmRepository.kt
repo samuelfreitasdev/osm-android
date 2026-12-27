@@ -58,7 +58,7 @@ class OsmRepository {
         return service
             .findDetails(
                 osmid,
-                osmType.substring(0, 1).toUpperCase(),
+                osmType.substring(0, 1).uppercase(),
                 "json",
                 1,
                 1,

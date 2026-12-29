@@ -39,6 +39,7 @@ class ContainersLayout : FrameLayout {
                 MainContract.Navigator.State.SINGLE_COLUMN_DETAILS -> singleColumnDetails()
                 MainContract.Navigator.State.TWO_COLUMNS_EMPTY -> twoColumnsEmpty()
                 MainContract.Navigator.State.TWO_COLUMNS_WITH_DETAILS -> twoColumnsWithDetails()
+                null -> Unit
             }
         }
 
@@ -173,7 +174,7 @@ class ContainersLayout : FrameLayout {
         var parcelable = parcelable
         if (parcelable is Bundle) {
             val bundle = parcelable as Bundle?
-            state = MainContract.Navigator.State.valueOf(bundle!!.getString(STATE_CONTAINERS_STATE))
+            state = MainContract.Navigator.State.valueOf(bundle!!.getString(STATE_CONTAINERS_STATE)!!)
             parcelable = bundle.getParcelable(STATE_SUPER)
         }
         super.onRestoreInstanceState(parcelable)

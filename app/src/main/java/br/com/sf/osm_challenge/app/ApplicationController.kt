@@ -1,22 +1,20 @@
 package br.com.sf.osm_challenge.app
 
-import android.app.Activity
 import android.os.Build
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.multidex.MultiDexApplication
 import br.com.sf.osm_challenge.injection.app.DaggerAppComponent
-import butterknife.ButterKnife
 import dagger.android.AndroidInjector
 import dagger.android.DispatchingAndroidInjector
-import dagger.android.HasActivityInjector
+import dagger.android.HasAndroidInjector
 import io.reactivex.plugins.RxJavaPlugins
 import timber.log.Timber
 import javax.inject.Inject
 
-class ApplicationController : MultiDexApplication(), HasActivityInjector {
+class ApplicationController : MultiDexApplication(), HasAndroidInjector {
 
     @Inject
-    lateinit var activityInjector: DispatchingAndroidInjector<Activity>
+    lateinit var activityInjector: DispatchingAndroidInjector<Any>
 
     override fun onCreate() {
         super.onCreate()
@@ -32,10 +30,9 @@ class ApplicationController : MultiDexApplication(), HasActivityInjector {
         }
 
         RxJavaPlugins.setErrorHandler { Timber.e(it) }
-        ButterKnife.setDebug(true)
     }
 
-    override fun activityInjector(): AndroidInjector<Activity>? {
+    override fun androidInjector(): AndroidInjector<Any> {
         return activityInjector
     }
 

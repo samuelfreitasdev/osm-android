@@ -41,7 +41,7 @@
                         app:bounded_width="@dimen/container_max_width"
                         app:cardCornerRadius="0dp"/>
 
-                <androidx.legacy.widget.Space
+                <Space
                         android:id="@+id/activity_main__space_master"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
@@ -57,7 +57,7 @@
                 android:layout_marginTop="?actionBarSize"
                 android:gravity="center_horizontal">
 
-            <androidx.legacy.widget.Space
+            <Space
                     android:id="@+id/activity_main__space_details"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"

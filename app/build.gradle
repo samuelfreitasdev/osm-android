@@ -1,144 +1,91 @@
 apply plugin: 'com.android.application'
-apply plugin: 'kotlin-android'
-apply plugin: 'kotlin-android-extensions'
-apply plugin: 'kotlin-kapt'
+apply plugin: 'com.android.legacy-kapt'
 
 android {
-    compileSdkVersion rootProject.compileSdkVersion
+    namespace 'br.com.sf.osm_challenge'
+    compileSdk 37
 
     defaultConfig {
         applicationId "br.com.sf.osm_challenge"
 
-        minSdkVersion rootProject.minSdkVersion
-        targetSdkVersion rootProject.targetSdkVersion
+        minSdk 24
+        targetSdk 28
 
-        versionCode rootProject.versionCodeV1
-        versionName rootProject.versionNameV1
+        versionCode 1
+        versionName "1.0.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
-        vectorDrawables.useSupportLibrary = true
         multiDexEnabled true
-        resConfigs "pt"
+    }
+
+    androidResources {
+        localeFilters += "pt"
+    }
+
+    buildFeatures {
+        resValues = true
     }
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
 
     buildTypes {
         debug {
             resValue("string", "PORT_NUMBER", "8088")
-
-            minifyEnabled false
-            shrinkResources false
         }
         release {
             minifyEnabled true
             shrinkResources true
-
-//            proguardFiles fileTree(rootProject.proguardFilesFolder).asList().toArray()
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
 
-    flavorDimensions "all"
     testOptions {
         animationsDisabled = true
     }
 }
 
 dependencies {
-    implementation fileTree(dir: 'libs', include: ['*.jar'])
-
     implementation 'androidx.multidex:multidex:2.0.1'
 
-    api "com.google.guava:guava:$rootProject.guavaVersion"
-    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlinVersion"
-    implementation 'androidx.core:core-ktx:1.2.0-alpha01'
+    api 'com.google.guava:guava:33.8.0-android'
+    implementation 'androidx.core:core-ktx:1.20.0'
+    implementation 'com.google.android.material:material:1.14.0'
+    implementation 'androidx.appcompat:appcompat:1.8.0'
+    implementation 'androidx.cardview:cardview:1.0.0'
+    implementation 'androidx.recyclerview:recyclerview:1.4.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.2'
 
-    implementation "com.google.android.material:material:$rootProject.materialVersion"
-    implementation "androidx.appcompat:appcompat:$rootProject.appcompatVersion"
-    implementation "androidx.cardview:cardview:$rootProject.androidSupportVersion"
-    implementation "androidx.recyclerview:recyclerview:$rootProject.recyclerViewVersion"
-    implementation "androidx.constraintlayout:constraintlayout:$rootProject.constraintLayoutVersion"
+    implementation 'com.google.code.gson:gson:2.15.0'
+    implementation 'com.squareup.retrofit2:retrofit:3.0.0'
+    implementation 'com.squareup.retrofit2:converter-gson:3.0.0'
+    implementation 'com.squareup.retrofit2:adapter-rxjava2:3.0.0'
+    implementation 'com.squareup.okhttp3:okhttp:5.5.1'
+    implementation 'com.squareup.okhttp3:logging-interceptor:5.5.1'
 
-    implementation "com.google.code.gson:gson:$rootProject.gsonVersion"
-    implementation "com.squareup.retrofit2:retrofit:$rootProject.retrofit2Version"
-    implementation "com.squareup.retrofit2:converter-gson:$rootProject.retrofit2Version"
-    implementation "com.squareup.retrofit2:adapter-rxjava2:$rootProject.retrofit2Version"
+    implementation 'io.reactivex.rxjava2:rxjava:2.2.21'
+    implementation 'io.reactivex.rxjava2:rxandroid:2.1.1'
 
-    implementation "com.squareup.okhttp3:okhttp:$rootProject.okHttp3Version"
-    implementation "com.squareup.okhttp3:okhttp-urlconnection:$rootProject.okHttp3Version"
-    implementation "com.squareup.okhttp3:logging-interceptor:$rootProject.okHttp3Version"
+    kapt 'org.jetbrains.kotlin:kotlin-metadata-jvm:2.5.0' // lets Dagger read Kotlin 2.5
+    kapt 'com.google.dagger:dagger-compiler:2.61'
+    kapt 'com.google.dagger:dagger-android-processor:2.61'
+    implementation 'com.google.dagger:dagger:2.61'
+    implementation 'com.google.dagger:dagger-android:2.61'
+    implementation 'com.google.dagger:dagger-android-support:2.61'
 
+    implementation 'com.github.permissions-dispatcher:permissionsdispatcher:4.9.2'
+    kapt 'com.github.permissions-dispatcher:permissionsdispatcher-processor:4.9.2'
 
-    implementation "io.reactivex.rxjava2:rxjava:$rootProject.rxJavaVersion"
-    implementation "io.reactivex.rxjava2:rxandroid:$rootProject.rxAndroidVersion"
+    implementation 'org.osmdroid:osmdroid-android:6.1.20'
+    implementation 'com.jakewharton.timber:timber:5.0.1'
+    implementation 'androidx.test.espresso:espresso-idling-resource:3.7.0'
 
-    implementation "com.jakewharton:butterknife:$rootProject.butterknifeVersion"
-    kapt "com.jakewharton:butterknife-compiler:$rootProject.butterknifeVersion"
+    testImplementation 'junit:junit:4.13.2'
 
-    kapt "com.google.dagger:dagger-compiler:$rootProject.daggerVersion"
-    kapt "com.google.dagger:dagger-android-processor:$rootProject.daggerVersion"
-    implementation "com.google.dagger:dagger:$rootProject.daggerVersion"
-    implementation "com.google.dagger:dagger-android:$rootProject.daggerVersion"
-    implementation "com.google.dagger:dagger-android-support:$rootProject.daggerVersion"
-
-    implementation("org.permissionsdispatcher:permissionsdispatcher:$rootProject.permissionDispatcherVersion")
-    kapt "org.permissionsdispatcher:permissionsdispatcher-processor:$rootProject.permissionDispatcherVersion"
-
-    implementation 'org.osmdroid:osmdroid-android:6.1.0'
-//    implementation 'com.github.MKergall:osmbonuspack:6.6.0'
-    implementation 'org.apache.commons:commons-lang3:3.4'
-
-//    implementation 'com.github.florent37:materialtextfield:1.0.7'
-
-
-    implementation 'com.lucasurbas:guidelinescompattoolbar:1.0.0'
-
-    implementation "com.jakewharton.timber:timber:$rootProject.timberVersion"
-
-
-    // Dependencies for local unit tests
-    testImplementation "junit:junit:$rootProject.ext.junitVersion"
-    testImplementation 'org.mockito:mockito-inline:2.8.47'
-    testImplementation "com.nhaarman.mockitokotlin2:mockito-kotlin:2.1.0"
-
-    testImplementation "org.hamcrest:hamcrest-all:$rootProject.ext.hamcrestVersion"
-
-    // Android Testing Support Library's runner and rules
-    androidTestImplementation "androidx.test:runner:$rootProject.ext.runnerVersion"
-    androidTestImplementation "androidx.test:rules:$rootProject.ext.runnerVersion"
-
-    // Dependencies for Android unit tests
-    androidTestImplementation "junit:junit:$rootProject.ext.junitVersion"
-    androidTestImplementation "org.mockito:mockito-core:$rootProject.ext.mockitoVersion"
-    androidTestImplementation 'com.google.dexmaker:dexmaker:1.2'
-    androidTestImplementation 'com.google.dexmaker:dexmaker-mockito:1.2'
-
-    // Powermock
-    testImplementation 'org.powermock:powermock-core:1.7.1'
-    testImplementation 'org.powermock:powermock-api-mockito2:1.7.1'
-    testImplementation 'org.powermock:powermock-module-junit4-rule-agent:1.7.1'
-    testImplementation 'org.powermock:powermock-module-junit4-rule:1.7.1'
-    testImplementation 'org.powermock:powermock-module-junit4:1.7.1'
-    testImplementation 'org.powermock:powermock-mockito-release-full:1.6.4@pom'
-
-    // Espresso UI Testing
-    androidTestImplementation "androidx.test.espresso:espresso-core:$rootProject.espressoVersion"
-    androidTestImplementation "androidx.test.espresso:espresso-contrib:$rootProject.espressoVersion"
-    androidTestImplementation "androidx.test.espresso:espresso-intents:$rootProject.espressoVersion"
-    androidTestImplementation "androidx.test.espresso.idling:idling-concurrent:$rootProject.espressoVersion"
-    implementation "androidx.test.espresso.idling:idling-concurrent:$rootProject.espressoVersion"
-    implementation "androidx.test.espresso:espresso-idling-resource:$rootProject.espressoVersion"
-
-    // Resolve conflicts between main and test APK:
-    androidTestImplementation "androidx.annotation:annotation:$rootProject.androidSupportVersion"
-    androidTestImplementation "androidx.legacy:legacy-support-v4:$rootProject.androidSupportVersion"
-    androidTestImplementation "androidx.recyclerview:recyclerview:$rootProject.recyclerViewVersion"
-    androidTestImplementation "androidx.appcompat:appcompat:$rootProject.androidSupportVersion"
-    androidTestImplementation "com.google.android.material:material:$rootProject.androidSupportVersion"
-    androidTestImplementation 'com.google.code.findbugs:jsr305:3.0.2'
+    androidTestImplementation 'androidx.test:runner:1.7.0'
+    androidTestImplementation 'androidx.test.ext:junit:1.3.0'
+    androidTestImplementation 'junit:junit:4.13.2'
 }

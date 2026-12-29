@@ -28,6 +28,10 @@ class OsmRepository {
         logging.level = HttpLoggingInterceptor.Level.BASIC
 
         val client = OkHttpClient.Builder()
+            .addInterceptor { chain ->
+                // Nominatim rejects requests that do not identify the application
+                chain.proceed(chain.request().newBuilder().header("User-Agent", "osm-challenge-android/1.0").build())
+            }
             .addInterceptor(logging)
             .build()
 
@@ -58,7 +62,7 @@ class OsmRepository {
         return service
             .findDetails(
                 osmid,
-                osmType.substring(0, 1).toUpperCase(),
+                osmType.substring(0, 1).uppercase(),
                 "json",
                 1,
                 1,

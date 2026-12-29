@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
-import androidx.annotation.Nullable
 import androidx.core.view.GravityCompat
 import androidx.core.view.ViewCompat
 import androidx.drawerlayout.widget.DrawerLayout
@@ -12,9 +11,6 @@ import br.com.sf.osm_challenge.R
 import br.com.sf.osm_challenge.ui.base.BaseActivity
 import br.com.sf.osm_challenge.ui.widgets.ContainersLayout
 import br.com.sf.osm_challenge.ui.widgets.CustomAppBar
-import butterknife.BindView
-import butterknife.ButterKnife
-import butterknife.Unbinder
 import com.google.android.material.navigation.NavigationView
 import javax.inject.Inject
 
@@ -26,35 +22,28 @@ class MainActivity : BaseActivity(), MainContract.View, NavigationView.OnNavigat
     @Inject
     lateinit var navigator: MainContract.Navigator
 
-    @BindView(R.id.activity_main__nav)
     internal lateinit var navigationView: NavigationView
 
-    @Nullable
-    @JvmField
-    @BindView(R.id.activity_main__nav_side)
     internal var navigationSideView: NavigationView? = null
 
-    @Nullable
-    @JvmField
-    @BindView(R.id.activity_main__insets)
     internal var insetsView: ViewGroup? = null
 
-    @BindView(R.id.activity_main__drawer)
     internal lateinit var drawer: DrawerLayout
 
-    @BindView(R.id.activity_main__custom_appbar)
     lateinit var customAppBar: CustomAppBar
 
-    @BindView(R.id.activity_main__containers_layout)
     lateinit var containersLayout: ContainersLayout
-
-    private var unbinder: Unbinder? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        unbinder = ButterKnife.bind(this)
+        navigationView = findViewById(R.id.activity_main__nav)
+        navigationSideView = findViewById(R.id.activity_main__nav_side)
+        insetsView = findViewById(R.id.activity_main__insets)
+        drawer = findViewById(R.id.activity_main__drawer)
+        customAppBar = findViewById(R.id.activity_main__custom_appbar)
+        containersLayout = findViewById(R.id.activity_main__containers_layout)
 
         if (insetsView != null && navigationSideView != null) {
             ViewCompat.setOnApplyWindowInsetsListener(insetsView!!) { v, insets ->
@@ -76,11 +65,6 @@ class MainActivity : BaseActivity(), MainContract.View, NavigationView.OnNavigat
 //        if (savedInstanceState == null) {
         this.presenter.clickHome()
 //        }
-    }
-
-    override fun onDestroy() {
-        super.onDestroy()
-        unbinder!!.unbind()
     }
 
     override fun onNavigationItemSelected(item: MenuItem): Boolean {

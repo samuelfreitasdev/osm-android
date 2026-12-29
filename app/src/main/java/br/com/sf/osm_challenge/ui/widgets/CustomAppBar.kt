@@ -127,7 +127,7 @@ class CustomAppBar : AppBarLayout {
         if (parcelable is Bundle) {
             val bundle = parcelable as Bundle?
             toolbarSpecific!!.title = bundle!!.getString(STATE_TITLE)
-            setState(MainContract.Navigator.State.valueOf(bundle.getString(STATE_TOOLBAR_STATE)))
+            setState(MainContract.Navigator.State.valueOf(bundle.getString(STATE_TOOLBAR_STATE)!!))
             parcelable = bundle.getParcelable(STATE_SUPER)
         }
         super.onRestoreInstanceState(parcelable)
